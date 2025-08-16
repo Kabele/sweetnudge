@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useTransition } from "react";
-import { Wand2, Heart, CalendarClock, Copy, Loader2, Send } from "lucide-react";
+import { Wand2, Heart, CalendarClock, Copy, Loader2, Send, Sun, Moon, Sunset } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -16,9 +16,10 @@ import { useAppContext } from "@/context/AppContext";
 import { useToast } from "@/hooks/use-toast";
 import { generateMessageAction } from "@/app/actions";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Calendar } from "@/components/ui/calendar";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
+
+type TimeOfDay = "morning" | "noon" | "night";
 
 export default function GeneratePage() {
   const { preferences, addFavorite, addScheduled, isFavorite, favorites } = useAppContext();
@@ -27,8 +28,6 @@ export default function GeneratePage() {
   const [isPending, startTransition] = useTransition();
   const { toast } = useToast();
   
-  const [date, setDate] = React.useState<Date | undefined>(new Date())
-
   const handleGenerate = () => {
     startTransition(async () => {
       setGeneratedMessage("");
@@ -60,11 +59,26 @@ export default function GeneratePage() {
     toast({ title: "Added to favorites!", description: "You can view it in the Favorites section." });
   };
 
-  const handleSchedule = () => {
-    if (!customizedMessage || !date) return;
+  const handleSchedule = (timeOfDay: TimeOfDay) => {
+    if (!customizedMessage) return;
+
+    const now = new Date();
+    const sendDate = new Date();
+    if (timeOfDay === "morning") {
+      sendDate.setHours(9, 0, 0, 0);
+    } else if (timeOfDay === "noon") {
+        sendDate.setHours(12, 0, 0, 0);
+    } else if (timeOfDay === "night") {
+        sendDate.setHours(18, 0, 0, 0);
+    }
+
+    if (sendDate.getTime() < now.getTime()) {
+      sendDate.setDate(sendDate.getDate() + 1);
+    }
+
     const messageId = generatedMessage;
-    addScheduled({ id: messageId, text: customizedMessage, createdAt: new Date().toISOString(), sendAt: date.toISOString() });
-    toast({ title: "Message Scheduled!", description: `For ${format(date, "PPP")}` });
+    addScheduled({ id: messageId, text: customizedMessage, createdAt: new Date().toISOString(), sendAt: sendDate.toISOString() });
+    toast({ title: "Message Scheduled!", description: `For ${format(sendDate, "PPP 'at' h:mm a")}` });
   }
 
   const messageId = generatedMessage;
@@ -141,18 +155,10 @@ export default function GeneratePage() {
                   <span>Schedule</span>
                 </Button>
               </PopoverTrigger>
-              <PopoverContent className="w-auto p-0">
-                <Calendar
-                  mode="single"
-                  selected={date}
-                  onSelect={setDate}
-                  initialFocus
-                />
-                <div className="p-4 border-t">
-                  <Button className="w-full" onClick={handleSchedule}>
-                    <Send/> Schedule for {date ? format(date, "PPP") : "..."}
-                  </Button>
-                </div>
+              <PopoverContent className="w-auto p-4 flex flex-col gap-2">
+                <Button onClick={() => handleSchedule("morning")}><Sun className="mr-2" /> Schedule for Morning</Button>
+                <Button onClick={() => handleSchedule("noon")}><Sunset className="mr-2" /> Schedule for Noon</Button>
+                <Button onClick={() => handleSchedule("night")}><Moon className="mr-2" /> Schedule for Night</Button>
               </PopoverContent>
             </Popover>
 

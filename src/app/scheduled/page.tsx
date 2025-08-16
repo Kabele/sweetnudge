@@ -57,7 +57,7 @@ export default function ScheduledPage() {
                 <div>
                   <CardTitle>To be sent on</CardTitle>
                   <CardDescription className="font-semibold text-primary-foreground">
-                    {format(new Date(msg.sendAt), "EEEE, MMMM d, yyyy")}
+                    {format(new Date(msg.sendAt), "EEEE, MMMM d, yyyy 'at' h:mm a")}
                   </CardDescription>
                 </div>
                 <AlertDialog>
