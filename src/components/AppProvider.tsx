@@ -9,6 +9,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [preferences, setPreferences] = useLocalStorage<Preferences>('sweet-nudge-prefs', {
     tone: 'romantic',
     content: '',
+    loveLanguage: 'wordsOfAffirmation',
   });
   const [favorites, setFavorites] = useLocalStorage<Message[]>('sweet-nudge-favorites', []);
   const [scheduled, setScheduled] = useLocalStorage<ScheduledMessage[]>('sweet-nudge-scheduled', []);

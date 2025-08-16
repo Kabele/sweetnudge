@@ -18,8 +18,17 @@ import { generateMessageAction } from "@/app/actions";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
+import { LoveLanguage } from "@/lib/types";
 
 type TimeOfDay = "morning" | "noon" | "night";
+
+const loveLanguageMap: Record<LoveLanguage, string> = {
+  wordsOfAffirmation: "Words of Affirmation",
+  actsOfService: "Acts of Service",
+  receivingGifts: "Receiving Gifts",
+  qualityTime: "Quality Time",
+  physicalTouch: "Physical Touch",
+};
 
 export default function GeneratePage() {
   const { preferences, addFavorite, addScheduled, isFavorite, favorites } = useAppContext();
@@ -33,7 +42,7 @@ export default function GeneratePage() {
       setGeneratedMessage("");
       setCustomizedMessage("");
       const history = favorites.slice(-5).map(f => f.text);
-      const result = await generateMessageAction({ ...preferences, history });
+      const result = await generateMessageAction({ ...preferences, contentPreferences: preferences.content, history });
       if (result.error) {
         toast({
           variant: "destructive",
@@ -99,7 +108,7 @@ export default function GeneratePage() {
         <CardHeader>
           <CardTitle>Generator</CardTitle>
           <CardDescription>
-            Your current preference is set to a '{preferences.tone}' tone. You can change this in Preferences.
+            Your current preferences are a '{preferences.tone}' tone and '{loveLanguageMap[preferences.loveLanguage]}' love language. You can change this in Preferences.
           </CardDescription>
         </CardHeader>
         <CardContent>

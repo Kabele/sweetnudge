@@ -25,6 +25,15 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { LoveLanguage } from "@/lib/types";
+
+const loveLanguageMap: Record<LoveLanguage, string> = {
+  wordsOfAffirmation: "Words of Affirmation",
+  actsOfService: "Acts of Service",
+  receivingGifts: "Receiving Gifts",
+  qualityTime: "Quality Time",
+  physicalTouch: "Physical Touch",
+};
 
 export default function FavoritesPage() {
   const { favorites, removeFavorite, preferences } = useAppContext();
@@ -43,7 +52,7 @@ export default function FavoritesPage() {
         const result = await improveMessageAction({
             savedMessages: favorites.map(f => f.text),
             feedback: "User wants more messages like these.",
-            preferences: `Tone: ${preferences.tone}, Content: ${preferences.content}`
+            preferences: `Tone: ${preferences.tone}, Love Language: ${loveLanguageMap[preferences.loveLanguage]}, Content: ${preferences.content}`
         });
         if (result.error) {
             toast({

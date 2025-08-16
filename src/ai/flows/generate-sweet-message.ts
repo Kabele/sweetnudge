@@ -15,6 +15,9 @@ const GenerateSweetMessageInputSchema = z.object({
   tone: z
     .string()
     .describe("The desired tone of the message (e.g., 'funny', 'romantic', 'supportive')."),
+  loveLanguage: z
+    .string()
+    .describe("The user's fiance's love language."),
   contentPreferences: z
     .string()
     .describe("Specific content preferences or topics to include in the message."),
@@ -35,9 +38,10 @@ const prompt = ai.definePrompt({
   name: 'generateSweetMessagePrompt',
   input: {schema: GenerateSweetMessageInputSchema},
   output: {schema: GenerateSweetMessageOutputSchema},
-  prompt: `You are an AI assistant designed to generate sweet and encouraging messages for users to send to their fiances.  The user will provide preferences on tone, content, and provide message history.  Generate a single message to send.
+  prompt: `You are an AI assistant designed to generate sweet and encouraging messages for users to send to their fiances.  The user will provide preferences on tone, content, their fiance's love language, and provide message history.  Generate a single message to send.
 
 Tone: {{{tone}}}
+Love Language: {{{loveLanguage}}}
 Content Preferences: {{{contentPreferences}}}
 {{#if history}}Message History:
 {{#each history}}- {{{this}}}

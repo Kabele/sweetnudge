@@ -14,7 +14,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { useAppContext } from "@/context/AppContext";
 import { useToast } from "@/hooks/use-toast";
-import { type Tone, type Preferences as PrefType } from "@/lib/types";
+import { type Tone, type LoveLanguage, type Preferences as PrefType } from "@/lib/types";
 
 export default function PreferencesPage() {
   const { preferences, setPreferences } = useAppContext();
@@ -37,11 +37,23 @@ export default function PreferencesPage() {
     setCurrentPrefs({ ...currentPrefs, tone: tone as Tone });
   };
   
+  const handleLoveLanguageChange = (loveLanguage: string) => {
+    setCurrentPrefs({ ...currentPrefs, loveLanguage: loveLanguage as LoveLanguage });
+  }
+
   const handleContentChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     setCurrentPrefs({ ...currentPrefs, content: e.target.value });
   };
   
   const isChanged = JSON.stringify(preferences) !== JSON.stringify(currentPrefs);
+
+  const loveLanguageMap: Record<LoveLanguage, string> = {
+    wordsOfAffirmation: "Words of Affirmation",
+    actsOfService: "Acts of Service",
+    receivingGifts: "Receiving Gifts",
+    qualityTime: "Quality Time",
+    physicalTouch: "Physical Touch",
+  };
 
   return (
     <div className="container mx-auto max-w-2xl space-y-8">
@@ -83,6 +95,23 @@ export default function PreferencesPage() {
               </div>
             </RadioGroup>
           </div>
+
+          <div className="space-y-2">
+            <Label className="text-base">Spouse's Love Language</Label>
+             <RadioGroup
+              value={currentPrefs.loveLanguage}
+              onValueChange={handleLoveLanguageChange}
+              className="grid grid-cols-2 gap-4 pt-2 md:grid-cols-3"
+            >
+              {Object.entries(loveLanguageMap).map(([key, value]) => (
+                <div className="flex items-center space-x-2" key={key}>
+                  <RadioGroupItem value={key} id={key} />
+                  <Label htmlFor={key}>{value}</Label>
+                </div>
+              ))}
+            </RadioGroup>
+          </div>
+
           <div className="space-y-2">
             <Label htmlFor="content-prefs" className="text-base">
               Content Ideas (Optional)

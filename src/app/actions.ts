@@ -2,17 +2,19 @@
 
 import { generateSweetMessage } from "@/ai/flows/generate-sweet-message";
 import { improveSavedMessages } from "@/ai/flows/improve-saved-messages";
-import { Tone } from "@/lib/types";
+import { Tone, LoveLanguage } from "@/lib/types";
 import { z } from "zod";
 
 const generateSchema = z.object({
   tone: z.enum(["funny", "romantic", "supportive"]),
+  loveLanguage: z.enum(["wordsOfAffirmation", "actsOfService", "receivingGifts", "qualityTime", "physicalTouch"]),
   contentPreferences: z.string(),
   history: z.array(z.string()).optional(),
 });
 
 export async function generateMessageAction(values: {
   tone: Tone;
+  loveLanguage: LoveLanguage;
   contentPreferences: string;
   history?: string[];
 }) {

@@ -10,7 +10,10 @@ export interface ScheduledMessage extends Message {
 
 export type Tone = 'funny' | 'romantic' | 'supportive';
 
+export type LoveLanguage = 'wordsOfAffirmation' | 'actsOfService' | 'receivingGifts' | 'qualityTime' | 'physicalTouch';
+
 export interface Preferences {
   tone: Tone;
   content: string;
+  loveLanguage: LoveLanguage;
 }

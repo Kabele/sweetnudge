@@ -23,7 +23,7 @@ const ImproveSavedMessagesInputSchema = z.object({
   preferences: z
     .string()
     .describe(
-      'User preferences for message tone and content, such as funny, romantic, or supportive.'
+      "User preferences for message tone, love language, and content, such as funny, romantic, or supportive, and the user's fiance's love language."
     ),
 });
 export type ImproveSavedMessagesInput = z.infer<
